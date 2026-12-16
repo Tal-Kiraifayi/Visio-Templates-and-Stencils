@@ -2,7 +2,7 @@
 
 Making CAF-style Azure architecture diagrams in Microsoft Visio: the resources in a cloud environment and how they connect to each other, the way the Azure Architecture Center draws them.
 
-Status: started 2026-12-16. Investigation; nothing built yet.
+Status: started 2026-12-16. Built without Visio (design C), not yet opened in Visio: one stencil per Azure V25 icon category in `stencils/` (721 masters, notice in `stencils/NOTICE.md`), a 40-icon test sample and the one-icon prototype in `out/`. Tools and how they work: `tools/README.md`.
 
 ## The problem
 

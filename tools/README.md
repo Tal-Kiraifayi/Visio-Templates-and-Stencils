@@ -1,26 +1,64 @@
-# Design C prototype: one icon, written without Visio
+# Design C: Azure icons written as Visio stencils without Visio
 
-Status: prototype, 2026-12-16. One master (Azure V25 `compute/10021-icon-service-Virtual-Machine.svg`). Not yet opened in any Visio.
+Status, 2026-12-16: the prototype (one master), every Azure V25 icon as one stencil per category, and a 40-icon test sample. None has been opened in Visio yet.
+
+## Tools
+
+Python 3.10 or later. Everything is standard library except the fallback rendering, which needs Microsoft Edge. The icon zips are downloaded and extracted outside the repository and read as data; nothing in them is run.
+
+| Script | Does |
+|---|---|
+| `make_manifest.py` | Writes the baseline `manifest/icons-V25.csv`: category, file name, master name, SHA-256 for every SVG. Two files in one category that would give the same master name get their numeric id in brackets, for example "Workspaces (00330)" |
+| `render_fallbacks.py` | Makes each icon's fallback PNG with headless Edge, as the prototype did: the SVG in an `<img>` sized to 256 px on the long side, the other side from the viewBox ratio, transparent background. Checks each PNG's size from its header; failures are skipped and listed |
+| `build_stencil.py` | Writes the packages. Prototype mode (`--svg`), every icon (`--manifest`: `stencils/Azure-<Category>.vssx`, one master per SVG) and the sample (`--sample`: `out/Azure-Sample.vssx` and `out/Azure-Sample-test.vsdx`, a labelled grid). Each SVG is checked against its manifest SHA-256 before it is embedded |
+| `check_package.py` | Checks packages without Visio; with `--manifest` it proves the masters match the manifest (below) |
 
 ## Run
 
-Python 3.10 or later, standard library only. Paths are relative to the repository root; the icon zip is downloaded and extracted outside the repository.
-
 ```sh
-# 1. Fallback PNG (optional but needed for display, see below). Rendered by headless Microsoft Edge
-#    from a wrapper page that shows the SVG at 256 x 256 px (square icon, so proportional):
-#    <img src="icon.svg" style="width:256px;height:256px">
-msedge --headless=new --default-background-color=00000000 --window-size=256,256 --screenshot=icon.png wrap.html
+ICONS=<extracted zip>/Azure_Public_Service_Icons/Icons
+python tools/make_manifest.py --icons-root "$ICONS" --out manifest/icons-V25.csv
+python tools/render_fallbacks.py --manifest manifest/icons-V25.csv --icons-root "$ICONS" --out-dir <png folder>
+python tools/build_stencil.py --manifest manifest/icons-V25.csv --icons-root "$ICONS" --fallback-dir <png folder>
+python tools/check_package.py stencils/*.vssx --manifest manifest/icons-V25.csv
 
-# 2. Build out/Azure-Prototype.vssx and out/Azure-Prototype-test.vsdx
-python tools/build_stencil.py --svg <icons>/compute/10021-icon-service-Virtual-Machine.svg \
-    --fallback-png icon.png --category compute --icon-set-version V25 --out-dir out
+# The sample mixes sets; each set other than Azure gets a --source-root (same for render_fallbacks.py)
+python tools/build_stencil.py --sample manifest/sample-V25.csv --icons-root "$ICONS" \
+    --source-root entra=<Entra folder> --source-root m365-svg=<M365 SVG folder> --fallback-dir <png folder>
+python tools/check_package.py out/Azure-Sample.vssx out/Azure-Sample-test.vsdx --manifest manifest/sample-V25.csv
 
-# 3. Check both packages
-python tools/check_package.py out/Azure-Prototype.vssx out/Azure-Prototype-test.vsdx --svg <same svg>
+# The prototype, as before
+python tools/build_stencil.py --svg "$ICONS/compute/10021-icon-service-Virtual-Machine.svg" \
+    --fallback-png <its png> --category compute --icon-set-version V25 --out-dir out
 ```
 
-Source icon SHA-256: `092d18ffadec9ec0e5af129186dc7bc2a80544011e55f965604ed4b13873e0fc` (1,330 bytes).
+Source icon SHA-256 of the prototype: `092d18ffadec9ec0e5af129186dc7bc2a80544011e55f965604ed4b13873e0fc` (1,330 bytes). Its fallback PNG from `render_fallbacks.py` is byte-identical to the prototype's.
+
+## The manifest check (`check_package.py --manifest`)
+
+A stencil named `Azure-<Category>.vssx` is held to its category's rows; any other package (the sample) to every row of the CSV given. Per package it proves: master count equals the row count; no missing, extra or duplicated master names; each master's embedded SVG, reached through its relationships, matches the row's SHA-256; each SVG has a PNG fallback; shape data Category equals the row's category; the aspect, rotate, flip and crop locks are set. When category stencils are checked, every manifest category must have one. Tampered copies (one SVG byte added, one fallback removed, one master renamed) each fail the matching check.
+
+## Format reference: Microsoft's own stencils
+
+Read on 2026-12-16 from the Microsoft 365 architecture Visio stencils and templates (2024; 20 `.vssx`, 4 `.vstx`), unzipped read-only. Findings (fact):
+
+- **Stencil content type** `application/vnd.ms-visio.stencil.main+xml` on `/visio/document.xml`: the same as ours. Templates use `application/vnd.ms-visio.template.main+xml`.
+- **No Microsoft file embeds an SVG.** Every icon master is native Visio geometry: a group of shapes with Bezier geometry rows, using a stylesheet named "Default Svg Style". So Microsoft drew its icon stencils by importing SVGs and converting them to shapes, and ships no SVG image parts. The question "how does Visio store an SVG image?" is therefore not settled by these files.
+- **Images Visio writes** (in the templates' pages): PNG as `ForeignType='Bitmap' CompressionType='PNG'`, BMP as `ForeignType='Bitmap'`, EMF as `ForeignType='EnhMetaFile'` with `MappingMode`, `ExtentX`, `ExtentY`. Foreign shapes carry the same `ImgOffsetX/Y`, `ImgWidth/Height` formulas as ours, plus `ResizeMode` and an empty `ClippingPath`.
+- **Stencil parts:** `document.xml`, masters, one `pages.xml` holding one page with no page part, an empty `windows.xml` (`ClientWidth='0' ClientHeight='0'`), a theme, and core, app and custom properties.
+- **Masters:** `IsCustomNameU='1'` and `IsCustomName='1'`; master PageSheet with units (`U='IN'`), `DrawingSizeType` 4, `DrawingScaleType` 0, `DrawingResizeType` 1; an `<Icon>` (base64 bitmap for the stencil pane).
+- **document.xml:** a full stylesheet set (No Style, Text Only, None, Normal, Guide, Theme, Default Svg Style), default styles pointing at Normal (3), more colours and a theme.
+
+Changed in the builder to match (2026-12-16):
+
+| Change | Why |
+|---|---|
+| Stencils now carry `pages.xml` (one page, no page part) and an empty `windows.xml`, with their relationships and content types | Microsoft's stencils have them; a stencil without them was a guess |
+| Master entries add `IsCustomNameU`/`IsCustomName`; master PageSheet adds units and `DrawingSizeType`, `DrawingScaleType`, `DrawingResizeType` as Microsoft writes them | Same structure as Visio's own masters |
+| The image shape adds `ResizeMode` 0 | Present on every Microsoft foreign shape |
+| The content-type comment now cites Microsoft's files, not a hypothesis | Confirmed |
+
+Not changed, on purpose: no theme part, no master `<Icon>` (Visio draws the stencil pane from the shape; hypothesis), the single "No Style" stylesheet, and the SVG storage (`ForeignType='Object'` plus fallback), which these files can't confirm. If Visio rejects the SVG form, the proven fallback is a PNG master (`ForeignType='Bitmap' CompressionType='PNG'`), which loses sharpness; the route Microsoft itself took is converting each SVG to native geometry (a larger piece of work).
 
 ## How the icon is stored
 
@@ -42,8 +80,8 @@ Zip opens with good CRCs; every XML part is well-formed; every part has a conten
 ## What is not proven
 
 - **Any Visio opening the files.** Next step: open `out/Azure-Prototype-test.vsdx` in Visio for the web. The web cannot load custom `.vssx`, so the stencil is only tested through the drawing's document stencil.
-- **The stencil content type** `application/vnd.ms-visio.stencil.main+xml`: [MS-VSDX] covers drawings only. Hypothesis.
-- **How Visio desktop itself stores an inserted SVG.** Desktop Visio might write a different `ForeignType` or a native vector form. Compare with a design A file when one exists.
+- ~~The stencil content type~~: now confirmed from Microsoft's own stencils (format reference above).
+- **How Visio desktop itself stores an inserted SVG.** Microsoft's own stencils don't say (they hold converted geometry, no SVG). Compare with a design A file, or a drawing saved by Visio after inserting one SVG, when one exists.
 - **Whether desktop Visio accepts `ForeignType="Object"` without OLE data.** [MS-VSDX] describes the web renderer.
-- **The fallback PNG** is a raster made outside the stdlib (headless Edge), not by `build_stencil.py`. A stdlib-only build needs a pre-rendered PNG or EMF per icon.
-- No connection points yet; the minimal stylesheet and windows part are guesses at the minimum Visio accepts.
+- **The fallback PNG** is a raster made outside the stdlib (headless Edge, `render_fallbacks.py`), not by `build_stencil.py`.
+- No connection points yet; the minimal stylesheet is a guess at the minimum Visio accepts (the stencil windows part now matches Microsoft's).

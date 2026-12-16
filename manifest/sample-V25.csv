@@ -1,0 +1,41 @@
+source_set,icon_set_version,category,file_name,master_name,sha256,reason
+azure,V25,general,10011-icon-service-Management-Groups.svg,Management Groups,d8371735319fa4971c01e682810d0b67207c2c901f4fd19c2374a80c3e328829,CAF/landing zone: management group hierarchy; linear gradient
+azure,V25,general,10002-icon-service-Subscriptions.svg,Subscriptions,d69843a70bd38eefa5b70a4d0b803502f95cdf061c59aed48b435170a15919b4,CAF/landing zone: subscription; radial gradient
+azure,V25,general,10007-icon-service-Resource-Groups.svg,Resource Groups,4d2b2eacb37735849d2e556074ac8564f92fada70672b40985c77ea666e82977,CAF/landing zone: resource group; no gradient (flat fills)
+azure,V25,new icons,029636048-icon-service-Landing-Zone.svg,Landing Zone,9ecf73f374063fa55248a38a3ae5fbe4bf34a7ab1f24141373f6efe72df2a936,CAF/landing zone: the Azure landing zone icon
+azure,V25,management + governance,10316-icon-service-Policy.svg,Policy,c3dc70003e793bf73b497f8d8501cdc81f930ce1777fdbfe9b7450afe477771a,CAF/landing zone: Azure Policy
+azure,V25,identity,10225-icon-service-Enterprise-Applications.svg,Enterprise Applications,4588ec82b09e6b48ea889c0a38b3fb3ff81ac67b2ddad0adac464b0fee1e6280,Identity (Entra); quirk: clip path
+azure,V25,identity,03425-icon-service-external-id.svg,external id,d7060db7676627ee842a6f2bdd9c0198cb6f5b784b5dc8302b52c7d449a18cbd,"Identity (Entra External ID); quirk: wide view box (height/width 0.852), lower-case file name"
+azure,V25,security,10245-icon-service-Key-Vaults.svg,Key Vaults,712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97,CAF/landing zone: Key Vault; radial gradient
+azure,V25,monitor,00009-icon-service-Log-Analytics-Workspaces.svg,Log Analytics Workspaces,7a244a8d7260e84be5c904185db7b04994fe6ed345e2b224163bc5f7e3d97ce0,CAF/landing zone: Log Analytics / Monitor
+azure,V25,security,10241-icon-service-Microsoft-Defender-for-Cloud.svg,Microsoft Defender for Cloud,23ab6fbba1cd0ac5ffdc6ee7084e7cac3029c402dc18b8896331626f135c9513,CAF/landing zone: Defender for Cloud (stands for Defender and Sentinel; Sentinel left out to keep the sample small)
+azure,V25,networking,10061-icon-service-Virtual-Networks.svg,Virtual Networks,64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d,Networking: virtual network; transform
+azure,V25,networking,02742-icon-service-Subnet.svg,Subnet,f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15,Networking: subnet; transform
+azure,V25,networking,10067-icon-service-Network-Security-Groups.svg,Network Security Groups,cf4023ddaa11961904e1e4601864ccd20b9f60686cb38ad7f8ff8385d855c4de,Networking: NSG
+azure,V25,networking,10082-icon-service-Route-Tables.svg,Route Tables,17ba16b418d7110c555190e7265eb5441b5058132727fb83df57f6384bc0db22,Networking: route table
+azure,V25,networking,10084-icon-service-Firewalls.svg,Firewalls,154c416cc15b95b7c6c1ab61a5ecb33f14845197b7d163bd9dc6f1968c14be1e,Networking appliance: Azure Firewall
+azure,V25,networking,10076-icon-service-Application-Gateways.svg,Application Gateways,531e668e47cf61872b2811ec67dcc103cee2ecc1d272f07132d6196d68ba6c19,Networking appliance: Application Gateway (WAF); transform
+azure,V25,networking,10073-icon-service-Front-Door-and-CDN-Profiles.svg,Front Door and CDN Profiles,b2e9c9a8b091a0694532257354dea94bb8c65b33876826e44dbc9b2aae01cf17,Networking: Front Door
+azure,V25,networking,10062-icon-service-Load-Balancers.svg,Load Balancers,169edfa4edbc0cab6fdc1eef9243925588504a16f7729734e0e2161a9ca1d16c,Networking: Load Balancer
+azure,V25,networking,10063-icon-service-Virtual-Network-Gateways.svg,Virtual Network Gateways,5ed14416dafff4e946fae5b68b9c86e8c9a9bbaa37ab94324a5d94c5cfbcb106,Networking/hybrid: VPN (and ExpressRoute) gateway
+azure,V25,networking,00860-icon-service-Virtual-WAN-Hub.svg,Virtual WAN Hub,537959ec4773a1132c66eb111a7596cf2670297b4f04ca3a7c1b5ef978f3b235,Networking: Virtual WAN hub
+azure,V25,networking,10064-icon-service-DNS-Zones.svg,DNS Zones,e6aaa1380e974af7d0aba1bb8380ecfab3f95182a595a28692aa3f963bcf9fac,Networking: DNS zones (no separate Private DNS icon in V25); radial gradient
+azure,V25,other,02579-icon-service-Private-Endpoints.svg,Private Endpoints,96de0bb7f0aeb1220d0fd6d337578d5e93dca017d6ea7d42d887aa329b2fd90d,Networking: private endpoint / Private Link; transform
+azure,V25,networking,02422-icon-service-Bastions.svg,Bastions,7d3c33e355b9e180bb96491492ff856e379c27b3e7920526e2552c9b1593d3cb,Networking: Bastion; transform
+azure,V25,networking,10310-icon-service-NAT.svg,NAT,0cd798c39a99ca7dee22069851b71cc1ae76a0cd5dc3cdff315e0f34b6ddb941,Networking: NAT gateway; transform
+azure,V25,networking,10072-icon-service-DDoS-Protection-Plans.svg,DDoS Protection Plans,6ac2a54b00df9df74d7a4492a6d5136b75eaa498cb1f5f85b8d031c7149103ce,Networking: DDoS protection
+azure,V25,networking,034412066-icon-service-VNet-Appliance.svg,VNet Appliance,4c8925dc7ebaaa0316b15a0c1a7762ac910fa2dd6683c9ad68bce47664574975,Networking appliance: closest to a network virtual appliance; no gradient
+azure,V25,networking,10079-icon-service-ExpressRoute-Circuits.svg,ExpressRoute Circuits,0087cb8e3027b750c18249915b620e67348d12cb6d147f10c6a701976c948696,Hybrid: ExpressRoute circuit; transform
+azure,V25,other,00903-icon-service-ExpressRoute-Direct.svg,ExpressRoute Direct,b63e2d789a6f2d6c47c7208ec0692878576b9a822b3239869aa6c5330eef4030,Hybrid: ExpressRoute Direct
+azure,V25,networking,10077-icon-service-Local-Network-Gateways.svg,Local Network Gateways,b11a95d1fef776087490069e6280fc85c4a10734ea8466051ea6a7e481885c30,Hybrid: local network gateway (the on-premises VPN device); transform
+azure,V25,general,10835-icon-service-Server-Farm.svg,Server Farm,09c8686d71d521b7466730fd3895aec86b05282b9ba003b939da36073acb3eaf,Hybrid/on-premises: the Azure set's only server-like shape
+azure,V25,management + governance,00756-icon-service-Azure-Arc.svg,Azure Arc,00f4a57d6e0391bec619a9298d114f783dbb7dd4165d44242202ca37d00d9bfa,Hybrid: Azure Arc
+azure,V25,management + governance,00408-icon-service-Intune-Trends.svg,Intune Trends,d23146126ece4551c8c4bdf8f0fed4b3e1dee1b0b6fa80eb0aaee3bc08413119,Quirk: the only SVG with a <style> element (CSS classes)
+azure,V25,analytics,03335-icon-service-Power-Platform.svg,Power Platform,b2ff39a709d7424fe130c69108381a123a3c6cfc76a8f5890a8a03a820857d8d,Quirk: mask
+azure,V25,other,03418-icon-service-Defender-Industrial-Robot.svg,Defender Industrial Robot,601ccf5478f7d3623015dc12d811a195fdb5e8da62c5eee8f3b0bf47edd7ee80,Quirk: tallest view box (height/width 1.111)
+azure,V25,other,03421-icon-service-Defender-Pneumatic-Device.svg,Defender Pneumatic Device,49932919f52858ab6c6ecab0d7490c89aac90d2f9ca0b2481c3b82d0c5362b18,"Quirk: largest file (46,239 bytes)"
+azure,V25,analytics,10787-icon-service-Azure-Databricks.svg,Azure Databricks,ea499005b9f8ed811d14e5e048fe6138ca2aa89250373c71e32f39793acb8dc4,Quirk: smallest file (456 bytes)
+azure,V25,ai + machine learning,038470534-icon-service-Foundry-Control-Plane.svg,Foundry Control Plane,948f257427b23fc95cb9d38e5bc0a12042e010a50a2de8d8d29c5d160f41807b,Quirk: no viewBox (size from width/height only)
+entra,Entra Oct 2023,Microsoft Entra architecture icons - Oct 2023/Microsoft Entra color icons SVG,Microsoft Entra ID color icon.svg,Microsoft Entra ID,efd9f54562bfb78bf3c77aecdd5fc31b61fce8a1cec78c4370b41fc470e54eda,CAF/landing zone: Entra ID tenant; the Azure V25 set has no Entra ID product icon
+m365-svg,M365 2024,Microsoft Blue/48x48 Dark Blue Icon,Building.svg,Building (M365),a6ebca309916570ed1511d46da5aa5e17ca72e6146b3927b790d9c1b15372e39,On-premises: generic building / datacenter or office stand-in; not in the Azure set
+m365-svg,M365 2024,Microsoft Blue/48x48 Dark Blue Icon,Desktop Tower.svg,Desktop Tower (M365),914f8ad413e326b68e781c8970af21cb151d70a62e356291afacc00668e5ffdd,On-premises: generic server stand-in (tower); not in the Azure set
