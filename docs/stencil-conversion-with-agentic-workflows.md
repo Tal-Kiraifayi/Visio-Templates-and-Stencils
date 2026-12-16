@@ -4,6 +4,12 @@ The full walkthrough from start to finish: what to build, in what order, and whe
 
 The general pattern, for any project: `insights/github-agentic-workflows.md` in the owner's agentic standards repository (Tal-Kiraifayi/Claude).
 
+## Decision (owner, 2026-12-16)
+
+- **Design A, with Claude doing the hands-on steps.** Claude runs the conversion itself on the owner's PC, driving Visio through desktop control and running the scripts; the owner may watch. In the owner's words: "I would make a permanent notation that I would rather you take these manual actions proactively going forward, because frankly I'm multi-boxing here."
+- **Design B: no.**
+- **Design C: open.** It needs no skill from the owner: a Claude session writes the stencil builder and proves it against design A's output. Revisit once design A works.
+
 ## 1. The constraint that shapes everything
 
 - **Fact:** Microsoft ships the Azure icons as SVG only, with "no plans to provide these icons as Visio stencils" ([Azure icons](https://learn.microsoft.com/azure/architecture/icons/)).
