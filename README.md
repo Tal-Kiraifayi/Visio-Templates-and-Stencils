@@ -49,3 +49,4 @@ None yet, on purpose; chosen once the final contents are known. It will cover on
 ## Guides
 
 - [Converting the Azure icons to Visio stencils, with GitHub Agentic Workflows](docs/stencil-conversion-with-agentic-workflows.md)
+- [Testing the prototype on a machine that has Visio](docs/test-on-a-visio-machine.md)
