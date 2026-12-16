@@ -45,3 +45,7 @@ None yet, on purpose; chosen once the final contents are known. It will cover on
 
 - **Public repository.** No personal data, local paths, employer or client details, or secrets.
 - Prefer stock, supported Microsoft methods; a bespoke script says why.
+
+## Guides
+
+- [Converting the Azure icons to Visio stencils, with GitHub Agentic Workflows](docs/stencil-conversion-with-agentic-workflows.md)
