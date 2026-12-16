@@ -22,7 +22,14 @@ Fact, from the [Azure icons page](https://learn.microsoft.com/azure/architecture
 - Don't crop, flip or rotate the icons, and don't distort or change their shape.
 - Don't use Microsoft product icons to represent your own product or service.
 
-Open question: whether a stencil built from the icons can be published in this repository, or only the tooling and steps that build one from the user's own download. This decides what goes in the repository and its license.
+Decision (owner, 2026-12-16): the finished stencils are published here, so others, and the owner when working with other people, can reuse them without repeating the conversion. The icon set is large, which is the point of publishing it once. In the owner's words: "The only intent for these stencils is if somebody else wants to reuse them so that they don't have to do this process again themselves, or for me to be able to use it with other people."
+
+How, to stay inside the terms:
+
+- The stencils exist only to make architecture diagrams, the permitted use. Nothing is sold or packaged into a product.
+- Icons are kept as Microsoft draws them: resized proportionally only, never cropped, flipped, rotated or distorted.
+- A notice beside the stencils says the icons are Microsoft's, used under the Azure icon terms (linked), and are not covered by this repository's license.
+- Precedent: the community [Microsoft Integration and Azure Stencils Pack for Visio](https://github.com/sandroasp/Microsoft-Integration-and-Azure-Stencils-Pack-for-Visio) has published Azure icon stencils publicly for years.
 
 ## Sources
 
@@ -32,7 +39,7 @@ Open question: whether a stencil built from the icons can be published in this r
 
 ## License
 
-None yet, on purpose. It will be chosen once the final contents are known (see the open question above).
+None yet, on purpose; chosen once the final contents are known. It will cover only this repository's own work (template, shape data, connection points, build tooling), never Microsoft's icons.
 
 ## Rules
 
